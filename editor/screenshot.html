@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Playable screenshot | Fumb Playables</title>
-<link rel="stylesheet" href="../theme.css?v=3">
+<link rel="stylesheet" href="../theme.css?v=4">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--type-sans); }
@@ -43,6 +43,7 @@
   </section>
 </main>
 <script src="../playables/settings-builds.js"></script>
+<script src="../playable-loading.js?v=1"></script>
 <script>
   const game = new URLSearchParams(window.location.search).get('game');
   const build = playableSettingsBuilds.get(game);
@@ -60,7 +61,8 @@
     document.title = name + ' | Screenshot';
     document.getElementById('name').textContent = name;
     document.getElementById('back').href = editor.href;
-    document.getElementById('playable').src = preview.href;
+    const previewLoader = PlayableLoading.attach(document.getElementById('playable'));
+    previewLoader.navigate(preview.href);
     document.getElementById('phone').href = phone.href;
     document.getElementById('qr').src = qr.href;
     document.getElementById('capture').hidden = false;
@@ -73,7 +75,7 @@
             || event.data?.type !== 'fumb-screenshot-preview' || !(event.data.html instanceof Blob)) return;
         if (configuredUrl) URL.revokeObjectURL(configuredUrl);
         configuredUrl = URL.createObjectURL(event.data.html);
-        document.getElementById('playable').src = configuredUrl;
+        previewLoader.navigate(configuredUrl);
         document.getElementById('scanCaption').textContent = 'Scan to play the original build';
       });
       window.addEventListener('pagehide', event => {

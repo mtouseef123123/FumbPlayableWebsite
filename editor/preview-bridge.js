@@ -1,6 +1,25 @@
 (function(root) {
   'use strict';
-  function monitor(token) {
+  function monitor(token, waitsForScene) {
+    function signalReady() {
+      window.parent.postMessage({ type: 'playable-preview-ready', token }, '*');
+    }
+    window.addEventListener('load', () => {
+      if (!waitsForScene) {
+        requestAnimationFrame(() => requestAnimationFrame(signalReady));
+        return;
+      }
+      const deadline = performance.now() + 8000;
+      function waitForScene() {
+        if (window.cc?.director?.getScene() || performance.now() >= deadline) {
+          requestAnimationFrame(() => requestAnimationFrame(signalReady));
+        } else {
+          requestAnimationFrame(waitForScene);
+        }
+      }
+      waitForScene();
+    }, { once: true });
+
     const wrapped = new WeakSet();
     let last = 0;
     function report(method, url) {
@@ -43,7 +62,8 @@
   }
   root.PlayablePreview = {
     instrument(html,token) {
-      const code = '(' + monitor.toString() + ')(' + JSON.stringify(token).replace(/</g,'\\u003c') + ');';
+      const waitsForScene = /<canvas\b[^>]*\bid=["']GameCanvas["']/i.test(html);
+      const code = '(' + monitor.toString() + ')(' + JSON.stringify(token).replace(/</g,'\\u003c') + ',' + waitsForScene + ');';
       const block = '<script id="playable-preview-monitor">' + code + '</script>';
       if (!/<head\b[^>]*>/i.test(html)) throw new Error('Preview needs an HTML head element.');
       return html.replace(/<head\b[^>]*>/i,head => head + block);

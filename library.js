@@ -133,12 +133,13 @@ function renderGames(items) {
 }
 
 let activeBuild = null;
+const libraryPreviewLoader = game && PlayableLoading.attach(get('game-preview-frame'));
 function showBuild(build) {
     if (activeBuild === build) return;
     activeBuild = build;
     const frame = get('game-preview-frame');
     const file = playableSettingsBuilds.get(build.id) || 'playable.html';
-    frame.src = new URL('playables/' + encodeURIComponent(build.id) + '/' + file, location.href).href;
+    libraryPreviewLoader.navigate(new URL('playables/' + encodeURIComponent(build.id) + '/' + file, location.href).href);
     frame.title = build.title + ' preview';
     get('game-preview-title').textContent = build.title;
     for (const button of document.querySelectorAll('[data-preview-build]')) {

@@ -21,3 +21,35 @@
 .arcade-brand { display: inline-flex; gap: 10px; align-items: center; color: var(--ink); font-size: 17px; font-weight: 800; text-decoration: none; }
 .arcade-mark { display: grid; place-items: center; width: 33px; height: 33px; flex: 0 0 33px; border-radius: 6px; background: var(--forest); color: var(--accent-text); font: 750 15px/1 var(--type-sans); }
 .arcade-bar-link { color: var(--muted-ink); font-size: 13px; text-underline-offset: 4px; }
+
+.playable-loading-host { position: relative; }
+.playable-loading[hidden] { display: none; }
+.playable-loading {
+    position: absolute; z-index: 3; inset: 0; display: grid; place-items: center;
+    padding: 18px; background: radial-gradient(ellipse at center, #282438, #11121a 72%);
+    border-radius: inherit; color: var(--ink); text-align: center;
+}
+.playable-loading-content { display: grid; justify-items: center; width: min(100%, 178px); gap: 13px; }
+.playable-loading-content strong { font: 800 clamp(17px, 4vw, 23px)/1.15 var(--type-display); }
+.playable-loading-pixels { display: grid; grid-template-columns: repeat(2, 10px); gap: 4px; transform: rotate(-12deg); padding: 5px; }
+.playable-loading-pixels i {
+    width: 10px; height: 10px; border-radius: 2px; background: var(--forest);
+    animation: playable-pixel 900ms ease-in-out infinite alternate;
+}
+.playable-loading-pixels i:nth-child(2) { animation-delay: 110ms; }
+.playable-loading-pixels i:nth-child(3) { animation-delay: 330ms; }
+.playable-loading-pixels i:nth-child(4) { animation-delay: 220ms; }
+.playable-loading-track { width: 100%; height: 6px; overflow: hidden; border-radius: 10px; background: #3b384c; }
+.playable-loading-track span {
+    display: block; width: 48%; height: 100%; border-radius: inherit;
+    background: linear-gradient(90deg, #b56839, var(--forest), #ffe2b8);
+    animation: playable-loading-sweep 1150ms ease-in-out infinite;
+}
+.playable-loading[data-state="error"] .playable-loading-track,
+.playable-loading[data-state="error"] .playable-loading-pixels { display: none; }
+@keyframes playable-pixel { from { opacity: .28; transform: translateY(0) scale(.77); } to { opacity: 1; transform: translateY(-4px) scale(1); } }
+@keyframes playable-loading-sweep { from { transform: translateX(-108%); } to { transform: translateX(220%); } }
+@media (prefers-reduced-motion: reduce) {
+    .playable-loading-pixels i, .playable-loading-track span { animation: none; }
+    .playable-loading-track span { margin-inline: auto; }
+}

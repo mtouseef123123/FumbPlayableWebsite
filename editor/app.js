@@ -1,5 +1,9 @@
 'use strict';
 const $ = id => document.getElementById(id);
+const previewLoader = PlayableLoading.attach($('preview'), () => {
+  $('previewLabel').textContent = 'Preview opened';
+  $('previewState').textContent = 'Tap the game if your browser requires a gesture for audio.';
+});
 let original = '', sourceName = '', previewUrl = '', importRevision = 0;
 let controls = [];
 let previewBlob = null, screenshotWindow = null;
@@ -12,7 +16,12 @@ window.addEventListener('message', event => {
     event.source.postMessage({ type: 'fumb-screenshot-preview', html: previewBlob }, event.origin);
     return;
   }
-  if (event.source !== $('preview').contentWindow || !previewToken || !data || data.type !== 'playable-preview-cta' || data.token !== previewToken) return;
+  if (event.source !== $('preview').contentWindow || !previewToken || data?.token !== previewToken) return;
+  if (data.type === 'playable-preview-ready') {
+    previewLoader.ready();
+    return;
+  }
+  if (data.type !== 'playable-preview-cta') return;
   ctaCount++;
   const method = typeof data.method === 'string' ? data.method.slice(0,100) : 'Store redirect';
   $('ctaDetail').textContent = 'Redirect #' + ctaCount + ' · ' + method;
@@ -240,17 +249,26 @@ function currentHtml() {
 }
 function clearPreview() {
   previewToken = ''; ctaCount = 0; $('ctaBanner').hidden = true;
-  $('preview').src = 'about:blank';
   if (previewUrl) URL.revokeObjectURL(previewUrl);
   previewUrl = '';
   $('device').hidden = true;
   $('empty').hidden = false;
 }
+function showPreviewLoading(url) {
+  $('empty').hidden = true;
+  $('device').hidden = false;
+  $('previewLabel').textContent = 'Loading playable…';
+  $('previewState').textContent = 'Starting the game.';
+  if (url) previewLoader.navigate(url, true);
+  else previewLoader.start();
+}
+
 async function importFile(file) {
   if (!file) return;
   const revision = ++importRevision;
   try {
     if (!/\.html?$/i.test(file.name)) throw new Error('Choose a self-contained .html or .htm file. ZIP files are not supported in this starter.');
+    if (!original) showPreviewLoading();
     const html = await file.text();
     if (revision !== importRevision) return;
     const parsed = PlayableConfigEditor.read(html);
@@ -265,7 +283,14 @@ async function importFile(file) {
     startPreview(original);
     status('Build imported. Preview started with ' + count + ' editable setting' + (count === 1 ? '' : 's') + '.');
   } catch (error) {
-    if (revision === importRevision) status(error.message, true);
+    if (revision === importRevision) {
+      if (!previewUrl && !$('device').hidden) {
+        previewLoader.fail();
+        $('previewLabel').textContent = 'Preview unavailable';
+        $('previewState').textContent = error.message;
+      }
+      status(error.message, true);
+    }
   }
 }
 $('file').addEventListener('change', event => { importFile(event.target.files[0]); event.target.value = ''; });
@@ -281,12 +306,8 @@ function startPreview(importedHtml) {
   previewToken = token;
   previewBlob = blob;
   previewUrl = url;
-  $('preview').src = previewUrl;
+  showPreviewLoading(previewUrl);
   screenshotWindow?.postMessage({ type: 'fumb-screenshot-preview', html: previewBlob }, window.location.origin);
-  $('empty').hidden = true;
-  $('device').hidden = false;
-  $('previewLabel').textContent = 'Preview opened';
-  $('previewState').textContent = 'Preview starts automatically. Tap the game if your browser requires a gesture for audio.';
 }
 $('settings').addEventListener('submit', event => {
   event.preventDefault();
@@ -383,6 +404,7 @@ async function loadCatalogBuild() {
   $('phoneQr').hidden = false;
 
   const revision = importRevision;
+  showPreviewLoading();
   status('Loading playable settings…');
   try {
     const buildUrl = new URL('../playables/' + game + '/' + file, window.location.href);
@@ -392,7 +414,12 @@ async function loadCatalogBuild() {
     if (revision !== importRevision) return;
     await importFile(new File([blob], game + '.html', { type: 'text/html' }));
   } catch (error) {
-    if (revision === importRevision) status(error.message, true);
+    if (revision === importRevision) {
+      previewLoader.fail();
+      $('previewLabel').textContent = 'Preview unavailable';
+      $('previewState').textContent = error.message;
+      status(error.message, true);
+    }
   }
 }
 loadCatalogBuild();
