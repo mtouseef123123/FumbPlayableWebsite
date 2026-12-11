@@ -44,13 +44,14 @@
 .playable-loading-track span {
     display: block; width: 48%; height: 100%; border-radius: inherit;
     background: linear-gradient(90deg, #b56839, var(--forest), #ffe2b8);
-    animation: playable-loading-sweep 1150ms ease-in-out infinite;
+    animation: playable-loading-sweep 680ms ease-in-out infinite alternate;
 }
 .playable-loading[data-state="error"] .playable-loading-track,
 .playable-loading[data-state="error"] .playable-loading-pixels { display: none; }
 @keyframes playable-pixel { from { opacity: .28; transform: translateY(0) scale(.77); } to { opacity: 1; transform: translateY(-4px) scale(1); } }
-@keyframes playable-loading-sweep { from { transform: translateX(-108%); } to { transform: translateX(220%); } }
+@keyframes playable-loading-sweep { from { transform: translateX(-22%); } to { transform: translateX(130%); } }
+@keyframes playable-loading-pulse { from { opacity: .38; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-    .playable-loading-pixels i, .playable-loading-track span { animation: none; }
+    .playable-loading-pixels i, .playable-loading-track span { animation-name: playable-loading-pulse; }
     .playable-loading-track span { margin-inline: auto; }
 }

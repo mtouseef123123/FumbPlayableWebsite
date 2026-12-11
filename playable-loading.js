@@ -36,7 +36,7 @@
         overlay.hidden = true;
         frame.removeAttribute('aria-busy');
         onReady?.();
-      }, Math.max(0, 360 - (performance.now() - started)));
+      }, Math.max(0, 700 - (performance.now() - started)));
     }
 
     function fail() {
