@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Edit playable settings and download a configured HTML file.">
+<title>Edit playable settings | Fumb Playables</title><link rel="stylesheet" href="../theme.css?v=3"><link rel="stylesheet" href="style.css?v=21">
+</head>
+<body>
+<header class="arcade-bar"><a class="arcade-brand" href="../"><span class="arcade-mark" aria-hidden="true">▶</span> Fumb Playables</a><a class="arcade-bar-link" id="editor-back" href="../">All games</a></header>
+<main>
+<section class="intro" id="editor-intro"><img class="editor-cover" id="editor-cover" alt="" hidden><div class="editor-title"><p class="editor-kicker" id="editor-kicker" hidden>Playable editor</p><h1>Edit playable settings</h1><p>Preview your changes and download a configured HTML file.</p></div><button id="export" class="primary" disabled>Export HTML <span aria-hidden="true">↓</span></button></section>
+<div class="workspace">
+<aside>
+<section class="panel" id="importPanel"><div class="section-title"><h2>Playable build</h2></div>
+<label class="dropzone" id="dropzone" for="file"><span class="upload-icon">↑</span><strong>Choose an HTML build</strong><span>or drop it here</span><span class="file-kind">Self-contained .html / .htm</span><input id="file" type="file" accept=".html,.htm,text/html"></label>
+<div id="fileInfo" class="file-info" hidden><span class="file-symbol">HTML</span><div><strong id="filename"></strong><span id="filesize"></span></div></div>
+</section>
+<section class="panel"><div class="section-title"><h2>Tune settings</h2></div>
+<form id="settings" novalidate><fieldset id="fields" disabled><div id="settingTabs" class="setting-tabs" role="tablist" aria-label="Setting categories"></div><label class="search-label" for="settingSearch">Find a setting</label><input id="settingSearch" class="setting-search" type="search" placeholder="Search settings…" disabled><p id="settingCount" class="settings-count"></p><div id="fieldScroller" class="field-scroller"><div id="dynamicFields"><p class="helper">Import a build to discover its settings automatically.</p></div></div><button class="preview-button" id="apply" type="submit"><span>↻</span> Apply & restart preview</button><button class="preview-button reset-button" id="resetSettings" type="button">Reset all settings</button></fieldset></form></section>
+</aside>
+<section class="preview-panel" aria-label="Playable preview"><div class="preview-toolbar"><div><span class="preview-dot"></span><strong>Live preview</strong><span class="preview-label" id="previewLabel">No build loaded</span></div><div class="view-toggle" aria-label="Preview orientation"><button id="portrait" aria-pressed="true" title="Portrait preview">▯ <span>Portrait</span></button><button id="landscape" aria-pressed="false" title="Landscape preview">▭ <span>Landscape</span></button></div></div>
+<div class="cta-banner" id="ctaBanner" role="alert" aria-live="assertive" hidden><span class="cta-icon">↗</span><div><strong>CTA CLICKED · REDIRECT REQUESTED</strong><p id="ctaDetail"></p><p id="ctaUrl"></p><small>Preview only — store navigation intercepted.</small></div><button id="dismissCta" type="button" aria-label="Dismiss redirect notification">×</button></div><div class="stage" id="stage"><div class="empty" id="empty"><div class="empty-art"><span>↗</span><span>↑</span><span>↗</span><span>↑</span></div><h2>Your next playable starts here.</h2><p>Import an HTML build on the left,<br>the preview will start automatically.</p><span class="empty-tag">IMPORT → TUNE → EXPORT</span></div><div class="device" id="device" hidden><iframe id="preview" title="Imported playable preview" sandbox="allow-scripts" allow="autoplay"></iframe></div></div>
+<div class="preview-footer"><span id="previewState">Preview starts automatically after import.</span></div>
+<div class="phone-qr" id="phoneQr" hidden>
+<div class="phone-qr-details">
+<strong>Play on your phone</strong>
+<a id="phoneLink" target="_blank" rel="noopener" aria-label="Open the playable on a phone"><img id="phoneQrImage" width="96" height="96" alt="QR code for the phone playable"></a>
+<a id="screenshotLink" class="screenshot-link">Open screenshot view</a>
+</div>
+</div></section>
+</div>
+<div id="status" class="status" role="status" aria-live="polite">Ready when you are. Import your first playable to begin.</div>
+
+</main><script src="../catalog.js?v=2"></script><script src="config.js?v=9"></script><script src="packed-audio.js?v=1"></script><script src="preview-bridge.js?v=6"></script><script src="app.js?v=24"></script>
+</body></html>

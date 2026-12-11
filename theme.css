@@ -1,0 +1,23 @@
+:root {
+    color-scheme: dark;
+    --paper: #12131b;
+    --sheet: #1a1c27;
+    --ink: #f8f4ed;
+    --muted-ink: #b9b9c8;
+    --line: #383b4a;
+    --forest: #ffb369;
+    --forest-hover: #ffc992;
+    --accent-text: #20160e;
+    --tint: #252736;
+    --type-sans: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+    --type-display: "Avenir Next Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+}
+
+.arcade-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px;
+    padding: 12px max(20px, calc((100vw - 1250px) / 2));
+    background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.arcade-brand { display: inline-flex; gap: 10px; align-items: center; color: var(--ink); font-size: 17px; font-weight: 800; text-decoration: none; }
+.arcade-mark { display: grid; place-items: center; width: 33px; height: 33px; flex: 0 0 33px; border-radius: 6px; background: var(--forest); color: var(--accent-text); font: 750 15px/1 var(--type-sans); }
+.arcade-bar-link { color: var(--muted-ink); font-size: 13px; text-underline-offset: 4px; }
