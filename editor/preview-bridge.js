@@ -11,7 +11,7 @@
       }
       const deadline = performance.now() + 8000;
       function waitForScene() {
-        if (window.cc?.director?.getScene() || performance.now() >= deadline) {
+        if (window.cc?.director?.getScene?.() || performance.now() >= deadline) {
           requestAnimationFrame(() => requestAnimationFrame(signalReady));
         } else {
           requestAnimationFrame(waitForScene);
